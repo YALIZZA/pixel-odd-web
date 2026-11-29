@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pixel.odd — Lo diferente se lleva puesto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabecera fija superior -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo">pixel.odd</a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://instagram.com/pixel.odd" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram de Pixel.odd">
+          @pixel.odd
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bloque Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Artesanía contemporánea · Hecho a mano</span>
+          <h1>Lo diferente se lleva puesto.</h1>
+          <p class="hero-text">
+            Piezas únicas en joyería artesanal y bolsos hechos a mano con técnicas de macramé, pepitas, malla y diseño píxel. Creadas con calma, intención y carácter propio.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Explorar colección</a>
+            <a href="#historia" class="btn btn-outline">Conocer el proceso</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="slider-frame">
+            <img id="heroSlideImg" src="img/hero-macrame.jpg" alt="Colección artesanal de Pixel.odd" />
+            <div class="slider-caption" id="heroSlideCaption">Colección Macramé · Texturas tejidas a mano</div>
+            <div class="slider-controls">
+              <button type="button" id="prevSlide" aria-label="Imagen anterior">←</button>
+              <button type="button" id="nextSlide" aria-label="Siguiente imagen">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Propuesta de valor y categorías destacadas -->
+    <section class="section categories-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Bienvenidos a Pixel.odd</span>
+          <h2>Un poco de arte para todos los días.</h2>
+          <p>
+            Creemos en las piezas que no se parecen a ninguna otra. Diseñamos accesorios y bolsos artesanales donde las manos, los materiales y la personalidad se encuentran.
+          </p>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card">
+            <img src="img/cat-joyeria.jpg" alt="Accesorios y joyería artesanal de Pixel.odd" />
+            <div class="category-overlay">
+              <span class="mini-label">Detalles que hablan</span>
+              <h3>Accesorios / Joyería</h3>
+              <button type="button" class="text-link filter-jump" data-category="Joyería">
+                Descubrir colección →
+              </button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <img src="img/cat-bolsos.jpg" alt="Bolsos artesanales de Pixel.odd" />
+            <div class="category-overlay">
+              <span class="mini-label">Texturas con historia</span>
+              <h3>Bolsos artesanales</h3>
+              <button type="button" class="text-link filter-jump" data-category="Bolsos">
+                Descubrir colección →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo y piezas destacadas -->
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-header catalog-header">
+          <div>
+            <span class="eyebrow">Piezas para enamorarse</span>
+            <h2>Catálogo artesanal</h2>
+          </div>
+          <p class="catalog-subtitle">
+            Filtra por categoría, técnica de elaboración o presupuesto para encontrar tu pieza.
+          </p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-bar">
+          <div class="filter-group" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="filter-chip active" data-filter-category="all">Todo</button>
+            <button type="button" class="filter-chip" data-filter-category="Joyería">Joyería</button>
+            <button type="button" class="filter-chip" data-filter-category="Bolsos">Bolsos</button>
+          </div>
+
+          <div class="filter-selects">
+            <select id="techniqueFilter" aria-label="Filtrar por técnica">
+              <option value="all">Todas las técnicas</option>
+              <option value="Macramé">Macramé</option>
+              <option value="Ensamble de joyas">Ensamble de joyas</option>
+              <option value="Ensamble de pepitas">Ensamble de pepitas</option>
+              <option value="Tejido en malla">Tejido en malla</option>
+              <option value="Arte píxel">Arte píxel</option>
+            </select>
+
+            <select id="priceFilter" aria-label="Filtrar por rango de precio">
+              <option value="all">Cualquier precio</option>
+              <option value="low">Hasta $70.000 COP</option>
+              <option value="mid">$71.000 – $130.000 COP</option>
+              <option value="high">Más de $130.000 COP</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Galería visual -->
+    <section class="section gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Universo Pixel.odd</span>
+          <h2>Hecho a mano, píxel a píxel.</h2>
+          <p>
+            Una galería visual inspirada en @pixel.odd: pequeñas piezas de color, accesorios, joyería y bolsos artesanales que convierten cada detalle en un mosaico lleno de personalidad.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="img/galeria-pixel.jpg" alt="Objetos píxel a píxel" />
+            <figcaption>Objetos píxel a píxel</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria-mosaico.jpg" alt="Bolso de cuentas en mosaico" />
+            <figcaption>Bolso de cuentas en mosaico</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria-cuentas.jpg" alt="Aretes de color y cuentas" />
+            <figcaption>Aretes de color y cuentas</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria-caracter.jpg" alt="Bolsos con carácter" />
+            <figcaption>Bolsos con carácter</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frase inspiradora y demostración aplicada del proyecto -->
+    <section class="section quote-demo-section">
+      <div class="container">
+        <blockquote class="brand-quote">
+          <p>“Lo más bonito de una pieza artesanal es saber que alguien puso tiempo y corazón en cada detalle.”</p>
+          <footer>La esencia de nuestra comunidad · Pixel.odd</footer>
+        </blockquote>
+
+        <div class="demo-box" id="demo-proyecto">
+          <div class="demo-copy">
+            <span class="eyebrow">Demostración aplicada</span>
+            <h3>Recorrido y creación del sitio web</h3>
+            <p>
+              Se evidencia la creacion de una pagina segura, confiable y practica para Pixel.odd.
+            </p>
+          </div>
+          <div class="demo-media">
+            <!--https://youtu.be/6WSxw_JdKg8?si=VqGQjDS-q6aPMzRf
+            6WSxw_JdKg8-->
+            <iframe
+              src="https://www.youtube.com/embed/6WSxw_JdKg8"
+              title="Demostración de la creación del sitio web Pixel.odd"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            <p class="demo-note">Video creación de productos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestra historia -->
+    <section class="section story-section" id="historia">
+      <div class="container story-grid">
+        <div>
+          <span class="eyebrow">Nuestra historia</span>
+          <h2>Talento humano, oficio y piezas con intención.</h2>
+          <p>
+            Pixel.odd nace para celebrar lo singular frente a lo producido en serie. Cada accesorio y cada bolso se elaboran manualmente cuidando la armonía entre materiales, texturas y diseño contemporáneo.
+          </p>
+          <p>
+            Trabajamos técnicas como el macramé, el tejido en malla, el ensamble de pepitas y la joyería artesanal con piedras naturales, hilos y herrajes seleccionados, apostando por un consumo consciente y cercano.
+          </p>
+        </div>
+
+        <div class="craft-pillars">
+          <div class="pillar-card">
+            <h3>01. Piezas únicas</h3>
+            <p>Cada creación conserva variaciones sutiles propias del trabajo manual que la hacen irrepetible.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>02. Técnicas artesanales</h3>
+            <p>Nudos, tramas y ensambles pensados para equilibrar resistencia, ligereza y estética visual.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>03. Atención directa</h3>
+            <p>Acompañamos compras y cotizaciones personalizadas de forma directa y transparente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section contact-section" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Contacto</span>
+          <h2>Hablemos sobre tu próxima pieza.</h2>
+          <p>
+            ¿Buscas un diseño disponible, quieres consultar medidas o pedir una cotización personalizada? Escríbenos directamente.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Cliente / Marca:</strong> Pixel.odd (Carlos Zuluaga)</li>
+            <li><strong>Correo:</strong> <a href="mailto:carlosodd23@gmail.com">carlosodd23@gmail.com</a></li>
+            <li><strong>WhatsApp / Teléfono:</strong> <a href="https://wa.me/573043889826" target="_blank" rel="noopener noreferrer">304-388-9826</a></li>
+            <li><strong>Instagram:</strong> <a href="https://instagram.com/pixel.odd" target="_blank" rel="noopener noreferrer">@pixel.odd</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <label>
+            Nombre
+            <input type="text" name="nombre" required placeholder="Tu nombre" />
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="correo" required placeholder="tunombre@correo.com" />
+          </label>
+          <label>
+            Mensaje o pieza de interés
+            <textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué accesorio o bolso te interesa..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Enviar mensaje por WhatsApp</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalle de producto -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar detalle">✕</button>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-info">
+          <span class="modal-category" id="modalCategory"></span>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="modal-specs">
+            <li><strong>Técnica:</strong> <span id="modalTechnique"></span></li>
+            <li><strong>Materiales:</strong> <span id="modalMaterials"></span></li>
+            <li><strong>Medidas:</strong> <span id="modalMeasures"></span></li>
+          </ul>
+          <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Comprar / Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo footer-logo">pixel.odd</div>
+        <p>Piezas diferentes para personas únicas.<br />Hechas a mano, con intención.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://instagram.com/pixel.odd" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© Pixel.odd — Artesanía con personalidad.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
