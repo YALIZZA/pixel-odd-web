@@ -50,7 +50,7 @@
         <div class="hero-media">
           <div class="slider-frame">
             <img id="heroSlideImg" src="img/hero-macrame.jpg" alt="Colección artesanal de Pixel.odd" />
-            <div class="slider-caption" id="heroSlideCaption">Colección Macramé · Texturas tejidas a mano</div>
+            <div class="slider-caption" id="heroSlideCaption">Lanzamiento de temporada · Bolsos en macramé y accesorios artesanales</div>
             <div class="slider-controls">
               <button type="button" id="prevSlide" aria-label="Imagen anterior">←</button>
               <button type="button" id="nextSlide" aria-label="Siguiente imagen">→</button>
@@ -97,8 +97,8 @@
       </div>
     </section>
 
-    <!-- Catálogo y piezas destacadas -->
-    <section class="section catalog-section" id="catalogo">
+    <!-- Catálogo y filtros -->
+    <section class="section catalog-section" id="catalogo" aria-label="Catálogo de productos">
       <div class="container">
         <div class="section-header catalog-header">
           <div>
@@ -106,79 +106,39 @@
             <h2>Catálogo artesanal</h2>
           </div>
           <p class="catalog-subtitle">
-            Filtra por categoría, técnica de elaboración o presupuesto para encontrar tu pieza.
+            Filtra por categoría, técnica de elaboración o precio máximo para encontrar tu pieza.
           </p>
         </div>
 
-        <!-- Filtros -->
-        <div class="filters-bar">
-          <div class="filter-group" role="group" aria-label="Filtrar por categoría">
-            <button type="button" class="filter-chip active" data-filter-category="all">Todo</button>
-            <button type="button" class="filter-chip" data-filter-category="Joyería">Joyería</button>
-            <button type="button" class="filter-chip" data-filter-category="Bolsos">Bolsos</button>
-          </div>
+        <div class="filtros-catalogo">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas</option>
+            <option value="Joyería">Joyería</option>
+            <option value="Bolsos">Bolsos artesanales</option>
+          </select>
 
-<!-- Barra de filtros del catálogo -->
-<section id="catalogo" aria-label="Catálogo de productos">
-  <div class="filtros-catalogo">
-    <label for="filtro-categoria">Categoría</label>
-    <select id="filtro-categoria">
-      <option value="todas">Todas</option>
-      <option value="Joyería">Joyería</option>
-      <option value="Bolsos">Bolsos artesanales</option>
-    </select>
+          <label for="filtro-tecnica">Técnica</label>
+          <select id="filtro-tecnica">
+            <option value="todas">Todas las técnicas</option>
+            <option value="Macramé">Macramé</option>
+            <option value="Pepitas">Pepitas</option>
+            <option value="Malla">Malla</option>
+            <option value="Joyería">Ensamble / Joyería</option>
+          </select>
 
-    <label for="filtro-tecnica">Técnica</label>
-    <select id="filtro-tecnica">
-      <option value="todas">Todas las técnicas</option>
-      <option value="Macramé">Macramé</option>
-      <option value="Pepitas">Pepitas</option>
-      <option value="Malla">Malla</option>
-      <option value="Joyería">Ensamble / Joyería</option>
-    </select>
+          <label for="filtro-precio">Precio máximo (COP)</label>
+          <select id="filtro-precio">
+            <option value="sin-limite">Todos los precios</option>
+            <option value="60000">Hasta $60.000</option>
+            <option value="120000">Hasta $120.000</option>
+            <option value="200000">Hasta $200.000</option>
+          </select>
 
-    <label for="filtro-precio">Precio máximo (COP)</label>
-    <select id="filtro-precio">
-      <option value="sin-limite">Todos los precios</option>
-      <option value="60000">Hasta $60.000</option>
-      <option value="120000">Hasta $120.000</option>
-      <option value="200000">Hasta $200.000</option>
-    </select>
-
-    <button type="button" id="btn-limpiar-filtros">Limpiar</button>
-  </div>
-
-  <!-- Grilla donde se renderizan las tarjetas -->
-  <div id="grid-productos" class="grid-productos"></div>
-</section>
-
-<!-- Modal o panel de detalle de producto -->
-<dialog id="modal-detalle" class="modal-producto">
-  <button type="button" id="cerrar-modal" aria-label="Cerrar detalle">✕</button>
-  <div id="contenido-detalle"></div>
-</dialog>
-          
-          <div class="filter-selects">
-            <select id="techniqueFilter" aria-label="Filtrar por técnica">
-              <option value="all">Todas las técnicas</option>
-              <option value="Macramé">Macramé</option>
-              <option value="Ensamble de joyas">Ensamble de joyas</option>
-              <option value="Ensamble de pepitas">Ensamble de pepitas</option>
-              <option value="Tejido en malla">Tejido en malla</option>
-              <option value="Arte píxel">Arte píxel</option>
-            </select>
-
-            <select id="priceFilter" aria-label="Filtrar por rango de precio">
-              <option value="all">Cualquier precio</option>
-              <option value="low">Hasta $70.000 COP</option>
-              <option value="mid">$71.000 – $130.000 COP</option>
-              <option value="high">Más de $130.000 COP</option>
-            </select>
-          </div>
+          <button type="button" id="btn-limpiar-filtros">Limpiar</button>
         </div>
 
-        <!-- Grid de productos -->
-        <div class="products-grid" id="productsGrid"></div>
+        <div id="grid-productos" class="grid-productos"></div>
       </div>
     </section>
 
@@ -227,19 +187,18 @@
             <span class="eyebrow">Demostración aplicada</span>
             <h3>Recorrido y creación del sitio web</h3>
             <p>
-              Se evidencia la creacion de una pagina segura, confiable y practica para Pixel.odd.
+              Reemplaza el enlace inferior por el embed de tu video explicando el desarrollo de este sitio web para Pixel.odd.
             </p>
           </div>
           <div class="demo-media">
-            <!--https://youtu.be/6WSxw_JdKg8?si=VqGQjDS-q6aPMzRf
-            6WSxw_JdKg8-->
+            <!-- Sustituye src por: https://www.youtube.com/embed/TU_ID_DE_VIDEO -->
             <iframe
-              src="https://www.youtube.com/embed/6WSxw_JdKg8"
+              src=""
               title="Demostración de la creación del sitio web Pixel.odd"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
-            <p class="demo-note">Video creación de productos.</p>
+            <p class="demo-note">Configura aquí el enlace de tu video demostrativo antes de la entrega final.</p>
           </div>
         </div>
       </div>
@@ -314,28 +273,10 @@
   </main>
 
   <!-- Modal de detalle de producto -->
-  <div class="modal-backdrop" id="productModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar detalle">✕</button>
-      <div class="modal-body">
-        <img id="modalImg" src="" alt="" />
-        <div class="modal-info">
-          <span class="modal-category" id="modalCategory"></span>
-          <h3 id="modalTitle"></h3>
-          <p class="modal-price" id="modalPrice"></p>
-          <p class="modal-desc" id="modalDesc"></p>
-          <ul class="modal-specs">
-            <li><strong>Técnica:</strong> <span id="modalTechnique"></span></li>
-            <li><strong>Materiales:</strong> <span id="modalMaterials"></span></li>
-            <li><strong>Medidas:</strong> <span id="modalMeasures"></span></li>
-          </ul>
-          <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Comprar / Cotizar por WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <dialog id="modal-detalle" class="modal-producto">
+    <button type="button" id="cerrar-modal" class="modal-close-dialog" aria-label="Cerrar detalle">✕</button>
+    <div id="contenido-detalle"></div>
+  </dialog>
 
   <!-- Pie de página -->
   <footer class="site-footer">
