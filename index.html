@@ -118,6 +118,46 @@
             <button type="button" class="filter-chip" data-filter-category="Bolsos">Bolsos</button>
           </div>
 
+<!-- Barra de filtros del catálogo -->
+<section id="catalogo" aria-label="Catálogo de productos">
+  <div class="filtros-catalogo">
+    <label for="filtro-categoria">Categoría</label>
+    <select id="filtro-categoria">
+      <option value="todas">Todas</option>
+      <option value="Joyería">Joyería</option>
+      <option value="Bolsos">Bolsos artesanales</option>
+    </select>
+
+    <label for="filtro-tecnica">Técnica</label>
+    <select id="filtro-tecnica">
+      <option value="todas">Todas las técnicas</option>
+      <option value="Macramé">Macramé</option>
+      <option value="Pepitas">Pepitas</option>
+      <option value="Malla">Malla</option>
+      <option value="Joyería">Ensamble / Joyería</option>
+    </select>
+
+    <label for="filtro-precio">Precio máximo (COP)</label>
+    <select id="filtro-precio">
+      <option value="sin-limite">Todos los precios</option>
+      <option value="60000">Hasta $60.000</option>
+      <option value="120000">Hasta $120.000</option>
+      <option value="200000">Hasta $200.000</option>
+    </select>
+
+    <button type="button" id="btn-limpiar-filtros">Limpiar</button>
+  </div>
+
+  <!-- Grilla donde se renderizan las tarjetas -->
+  <div id="grid-productos" class="grid-productos"></div>
+</section>
+
+<!-- Modal o panel de detalle de producto -->
+<dialog id="modal-detalle" class="modal-producto">
+  <button type="button" id="cerrar-modal" aria-label="Cerrar detalle">✕</button>
+  <div id="contenido-detalle"></div>
+</dialog>
+          
           <div class="filter-selects">
             <select id="techniqueFilter" aria-label="Filtrar por técnica">
               <option value="all">Todas las técnicas</option>
